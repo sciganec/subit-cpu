@@ -2,85 +2,92 @@
 
 **Universal Adaptive Computational Engine**
 
-SUBIT-CPU is a research and engineering project for a reusable computational core that represents algorithms as explicit state transformations, executes them under well-defined semantics, validates their invariants, and selects among semantically eligible execution backends.
+SUBIT-CPU is a reusable computational core for representing algorithms as explicit state transformations, executing them under defined semantics, validating invariants, and selecting among semantically eligible execution backends.
 
-The project is not limited to a FOUR-valued virtual processor. FOUR is one logic domain that may be hosted by the broader runtime. SUBIT-CPU is intended to support numeric, logical, matrix, vector, graph, structural, and iterative workloads.
+It is not limited to a FOUR-valued virtual processor. FOUR is one logic domain hosted by the broader runtime. Intended domains include numeric, logical, matrix, vector, graph, structural, and iterative computation.
 
 ## Status
 
-The repository is being initialized with the v0.2 architectural documentation. This documentation defines a proposed architecture and implementation contract; it does not claim that the runtime, optimizer, compression engine, parallel executor, or weight-space backend have already been implemented or benchmarked.
+The repository currently contains the v0.2 architectural and implementation documentation. This is a specification baseline, not evidence that the runtime, optimizer, compression engine, parallel executor, or weight-space backend have been implemented or benchmarked.
 
 ## Core model
 
-An algorithm can be expressed as a state transition system:
+STS = (S, F, C, I, T, O)
 
-```text
-STS = (S, F, C, I, T)
-S(t+1) = F(S(t), C)
-```
+For deterministic transitions: S(t+1) = F(S(t), C).
 
-- `S`: state space and current state.
-- `F`: transition function.
-- `C`: explicit context and parameters.
-- `I`: invariants that must remain true.
-- `T`: termination policy.
+- S: state space and current state.
+- F: transition function.
+- C: explicit context and parameters.
+- I: invariants.
+- T: termination and resource policy.
+- O: declared observables.
 
-The runtime separates the program (transition rule and execution policy) from the state (data, context, and provenance). It supports both one-shot computational graphs and iterative programs with explicit loop semantics.
+The program (transition rule and execution policy) is separate from state (domain data, context, and provenance).
 
-## Architectural layers
+## Architecture
 
-1. **Core and types** — typed values, memory ownership, errors, and runtime configuration.
-2. **SUBIT-IR** — an explicit intermediate representation for dataflow, control flow, state transitions, loops, and domain operations.
-3. **Execution** — sequential, vectorized, batched, parallel, and adaptive execution policies.
-4. **Iterative engine** — state transition execution, fixed-point detection, convergence checks, and cycle detection.
-5. **Compression** — representation and algorithmic state reduction with equivalence requirements.
-6. **Optimization** — semantic eligibility followed by measured cost-based backend selection.
-7. **Context and provenance** — records of assumptions, source, execution choices, and transformations.
-8. **Validation** — reference implementations, differential tests, properties, invariants, and optional formal proofs.
+1. Core and typed values.
+2. SUBIT-IR for dataflow, control flow, state transitions, and loops.
+3. Execution backends: reference, sequential, vectorized, batched, parallel, and experimental alternatives.
+4. Iterative engine: fixed-point, convergence, cycle, target, and resource termination.
+5. State compression with explicit equivalence obligations.
+6. Optimizer: semantic eligibility before cost comparison.
+7. Context and provenance.
+8. Validation and benchmark infrastructure.
 
 ## Documentation
 
+### Normative and architectural
+- [SUBIT-CPU v0.2 Specification](docs/specification-v0.2.md)
 - [Architecture](docs/architecture.md)
 - [State Transition Systems](docs/state-transition-systems.md)
 - [SUBIT-IR](docs/subit-ir.md)
 - [Execution Semantics](docs/execution-semantics.md)
-- [Iterative Computation](docs/iterative-computation.md)
-- [State Compression](docs/state-compression.md)
+
+### Engines and domains
+- [Iterative Computation / SLE and FCE](docs/iterative-computation.md)
+- [State Compression Engine](docs/state-compression.md)
+- [FOUR Domain Semantics](docs/four-domain.md)
 - [Adaptive Optimization](docs/adaptive-optimization.md)
-- [Validation and Correctness](docs/validation.md)
-- [Benchmarks](docs/benchmarks.md)
 - [Experimental Weight-Space Backend](docs/weight-space-backend.md)
+
+### Engineering and governance
+- [Implementation Blueprint](docs/implementation-blueprint.md)
+- [Validation and Correctness](docs/validation.md)
+- [Benchmark Protocol](docs/benchmarks.md)
 - [Roadmap](ROADMAP.md)
 - [Glossary](GLOSSARY.md)
-- [Decision Records](docs/decisions/README.md)
+- [Architecture Decision Records](docs/decisions/README.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Design principles
 
-- **Do not collapse — contextualize.** Keep value, context, provenance, dynamics, rule, and meta-rule distinguishable.
-- **Correctness before speed.** An optimization is eligible only when its semantic obligations are met.
-- **Measure the whole path.** Include compilation, planning, data movement, synchronization, validation, and execution costs.
-- **No assumed speedup.** Performance claims require reproducible comparisons against appropriate baselines.
-- **Explicit semantics.** Synchronous and asynchronous updates, determinism, termination, and partial results must be declared.
-- **Backends are alternatives, not identities.** Native code, vectorization, parallelism, graph execution, and weight-space programs are possible implementations of a shared contract.
+- **DO NOT COLLAPSE — CONTEXTUALIZE.** Keep value, context, provenance, dynamics, rule, and meta-rule distinguishable.
+- **Correctness before speed.** An optimization is eligible only when semantic obligations are met.
+- **Measure the whole path.** Include compilation, planning, data movement, synchronization, validation, conversion, and execution.
+- **No assumed speedup.** Performance claims require reproducible comparisons against competent baselines.
+- **Explicit semantics.** Synchronous/asynchronous updates, determinism, termination, and partial results must be declared.
+- **Backends are alternatives, not identities.** They are implementations of a shared contract.
 
-## Initial scope
+## Initial implementation target
 
-The first implementation milestone should establish a small, testable sequential runtime for deterministic state transitions, exact fixed-point detection, bounded cycle detection, and reference-based validation. Maze wavefront propagation, cellular automata, and graph reachability are candidate benchmark domains.
+Start with a small sequential runtime for deterministic state transitions, invariant validation, atomic state publication, exact fixed-point detection, bounded cycle detection, structured results, and reference-based validation. Candidate workloads are maze wavefront propagation, cellular automata, and graph reachability.
 
-## Non-goals for the initial milestone
+## Non-goals
 
 - Replacing general-purpose CPUs, compilers, or programming languages.
-- Claiming a universal speed advantage.
-- Treating a neural weight-space representation as inherently superior to native code.
-- Treating SUBIT-64 and FOUR as interchangeable systems.
+- Claiming universal speed advantage.
+- Treating weight-space execution as inherently superior to native code.
+- Treating SUBIT-64 and FOUR as interchangeable.
 - Accepting compressed state solely because it uses fewer bits.
 
 ## Status vocabulary
 
-- **Specified**: documented contract exists.
-- **Prototyped**: an experimental implementation exists, but may be incomplete.
-- **Tested**: tests have been run and results recorded.
-- **Verified**: a defined property has been established under stated assumptions.
-- **Benchmarked**: measured against named baselines with reproducible conditions.
+- **Specified:** a documented contract exists.
+- **Prototyped:** an experimental implementation exists.
+- **Tested:** tests have been run and results recorded.
+- **Verified:** a defined property has been established under stated assumptions.
+- **Benchmarked:** measured against named baselines with reproducible conditions.
 
 A status label applies only to the named component and version.
