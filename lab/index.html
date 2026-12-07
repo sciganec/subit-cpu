@@ -13,7 +13,52 @@
 <aside class="left"><div class="heading">01 / COMPONENT PALETTE</div><div class="group"><h3>SIGNALS</h3><div class="palette"><button data-add="INPUT">＋ FOUR Input</button><button data-add="OUTPUT">＋ FOUR Output</button></div></div><div class="group"><h3>LOGIC OPERATORS</h3><div class="palette"><button data-add="NOT">＋ NOT</button><button data-add="AND">＋ AND</button><button data-add="OR">＋ OR</button><button data-add="SJOIN">＋ SJOIN</button><button data-add="SMEET">＋ SMEET</button></div></div><div class="sideblock"><div class="heading">FOUR ENCODING</div><div class="value">N <span class="bits">00</span></div><div class="value">F <span class="bits">01</span></div><div class="value">T <span class="bits">10</span></div><div class="value">B <span class="bits">11</span></div><p class="hint">Кожен FOUR сигнал має два незалежні канали: TRUTH і FALSITY.</p></div></aside>
 <section class="work"><div class="heading">02 / CIRCUIT CANVAS — BUILD MODE</div><div class="toolbar"><button id="demo">Load demo</button><button id="connect">Connect: OFF</button><button id="step">Step / Evaluate</button><button class="primary" id="run">Run</button><button id="reset">Reset</button><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept="application/json" hidden></div><div class="canvas" id="canvas"><svg id="wires"></svg><div class="nodes" id="nodes"></div></div><div id="message">Виберіть компонент із палітри або завантажте демонстраційну схему.</div><div class="hint">Перетягуйте компоненти. У режимі Connect виберіть вихідний порт, потім цільовий вхід.</div></section>
 <aside class="right"><div class="heading">03 / COMPONENT INSPECTOR</div><div class="sideblock" id="inspector"><span class="muted">Оберіть компонент на робочому полі.</span></div><div class="sideblock"><div class="heading">04 / LOGIC ANALYZER</div><div id="outputs" class="muted">Немає вихідних компонентів.</div><div class="heading" style="margin-top:18px">EVIDENCE TRACE</div><div id="trace" class="muted">Очікування симуляції…</div></div><div class="sideblock"><div class="heading">05 / LEARNING PATH · LESSON 01</div><div class="lesson"><b>Evidence can accumulate</b><p>Створіть два входи T і F, з'єднайте їх із SJOIN, а результат — із FOUR Output. Очікуваний результат: B (11).</p><button id="check">Перевірити схему →</button><p id="lessonState" class="muted">NOT YET VERIFIED</p></div></div></aside>
-</main><footer><span>SUBIT-CPU / FOUR COMPUTATIONAL FOUNDATION</span><span>DO NOT COLLAPSE — PRESERVE BOTH EVIDENCE CHANNELS</span></footer>
+</main>
+<section class="lesson-panel" aria-labelledby="lesson1-title">
+  <style>
+    .lesson-panel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:10px;background:#172331}
+    .lesson-panel h2{font-size:18px;margin:0 0 8px;color:var(--cyan)}
+    .lesson-panel h3{font-size:13px;color:var(--orange);margin:18px 0 7px}
+    .lesson-panel p,.lesson-panel li{font-size:13px;color:var(--text)}
+    .lesson-panel .lesson-muted{color:var(--muted)}
+    .lesson-panel code{color:var(--cyan);font-family:ui-monospace,monospace}
+    .lesson-panel .lesson-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    .lesson-panel .lesson-state{padding:9px;border:1px solid var(--line);border-radius:7px;text-align:center;background:#202c3b}
+    .lesson-panel .lesson-state b{display:block;font-size:18px;color:var(--cyan)}
+    .lesson-panel .lesson-state span{font-family:ui-monospace,monospace;color:var(--muted)}
+    .lesson-panel .lesson-task{padding:12px;border-left:3px solid var(--green);background:#1c2a38;border-radius:5px}
+    @media(max-width:650px){.lesson-panel .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <h2 id="lesson1-title">Урок 1. Як комп’ютер розуміє інформацію</h2>
+  <p>Перш ніж будувати процесор, потрібно зрозуміти, як цифрова система представляє та перетворює інформацію. У SUBIT-CPU фундаментом є чотиризначна логіка FOUR.</p>
+  <h3>1. Чотири стани FOUR</h3>
+  <p>Кожен стан утворюється двома незалежними каналами свідчень: <b class="truth">TRUTH</b> та <b class="falsity">FALSITY</b>. Порядок бітів у коді: TRUTH, потім FALSITY.</p>
+  <div class="lesson-grid">
+    <div class="lesson-state"><b>N</b><span>00</span><br><small>немає свідчень</small></div>
+    <div class="lesson-state"><b>F</b><span>01</span><br><small>лише FALSITY</small></div>
+    <div class="lesson-state"><b>T</b><span>10</span><br><small>лише TRUTH</small></div>
+    <div class="lesson-state"><b>B</b><span>11</span><br><small>обидва свідчення</small></div>
+  </div>
+  <p class="lesson-muted">B — повноцінний стан, а не помилка. Він означає, що присутні обидва типи свідчень.</p>
+  <h3>2. Експеримент: накопичення свідчень через SJOIN</h3>
+  <p>На полі побудуй схему з двох FOUR Input, одного SJOIN і одного FOUR Output. Встанови перший вхід у T, другий — у F, а потім натисни Run.</p>
+  <div class="lesson-task"><code>INPUT A (T) ──┐<br>              ├── SJOIN ── OUTPUT<br>INPUT B (F) ──┘</code><p><b>Очікуваний результат: B (11).</b></p><p class="lesson-muted">TRUTH = 1 OR 0 = 1; FALSITY = 0 OR 1 = 1.</p></div>
+  <h3>3. Досліди всі комбінації SJOIN</h3>
+  <p>Послідовно встановлюй пари входів та спостерігай за результатом: N+N, N+F, N+T, N+B, F+F, F+T, F+B, T+T, T+B, B+B.</p>
+  <p>Зверни особливу увагу: <code>N+B=B</code>, <code>F+T=B</code>, <code>T+T=T</code>, <code>F+F=F</code>.</p>
+  <h3>4. Порівняй SJOIN і SMEET</h3>
+  <p>Створи дві окремі гілки від тих самих входів A=T і B=F: одну через SJOIN, іншу через SMEET. Підключи кожну до свого FOUR Output.</p>
+  <div class="lesson-task"><code>SJOIN(T,F) = B (11)<br>SMEET(T,F) = N (00)</code><p>SJOIN об’єднує свідчення через OR в обох каналах. SMEET залишає спільні свідчення через AND в обох каналах.</p></div>
+  <h3>5. Що потрібно засвоїти</h3>
+  <ol>
+    <li>FOUR має два незалежні канали інформації.</li>
+    <li>Логічні оператори перетворюють ці канали за власними правилами.</li>
+    <li>Стан B зберігає одночасну наявність істинного та хибного свідчень.</li>
+  </ol>
+  <p class="lesson-muted">Наступний крок навчання: дослідити NOT, AND та OR, а потім будувати з базових операторів складені логічні схеми. Лише після цього переходимо до пам’яті, регістрів, ALU та архітектури процесора.</p>
+</section>
+
+<footer><span>SUBIT-CPU / FOUR COMPUTATIONAL FOUNDATION</span><span>DO NOT COLLAPSE — PRESERVE BOTH EVIDENCE CHANNELS</span></footer>
 <script>
 (()=>{
 const FOUR={N:'00',F:'01',T:'10',B:'11'},names=['N','F','T','B'],arity={INPUT:0,OUTPUT:1,NOT:1,AND:2,OR:2,SJOIN:2,SMEET:2};
