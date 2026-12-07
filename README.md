@@ -91,3 +91,16 @@ Start with a small sequential runtime for deterministic state transitions, invar
 - **Benchmarked:** measured against named baselines with reproducible conditions.
 
 A status label applies only to the named component and version.
+
+
+## Interactive FOUR Logic Workbench
+
+The repository includes a browser-based circuit construction laboratory. It is the practical entry point for building SUBIT-CPU from FOUR-valued logic gates upward.
+
+- **Source:** [lab/](lab/)
+- **Live application:** [SUBIT-CPU LAB on GitHub Pages](https://sciganec.github.io/subit-cpu/)
+- **Deployment:** GitHub Actions workflow at `.github/workflows/deploy-lab.yml`
+
+The lab currently supports FOUR inputs and outputs, NOT, AND, OR, SJOIN and SMEET gates, interactive wiring, circuit evaluation, inspection, a first guided lesson, and JSON export/import. The current execution model is combinational; sequential memory and clocked components are planned next.
+
+To publish, configure the repository's Pages source as **GitHub Actions** in Settings → Pages. Thereafter, pushes that modify `lab/**` deploy the app automatically. See the GitHub Pages publishing guide.
