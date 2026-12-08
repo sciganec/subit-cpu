@@ -103,7 +103,6 @@ $('demo').onclick=demo;
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(circuit,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='subit-four-circuit.json';a.click();URL.revokeObjectURL(a.href)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{let c=JSON.parse(await e.target.files[0].text());if(!Array.isArray(c.nodes)||!Array.isArray(c.wires)||c.nodes.some(n=>!arity.hasOwnProperty(n.type)))throw Error('Invalid circuit format');circuit=c;evaluate();render();msg('Схему імпортовано.')}catch(err){msg('Import error: '+err.message)}};
-$('check').onclick=()=>{let v=evaluate(),ins=circuit.nodes.filter(n=>n.type==='INPUT'),g=circuit.nodes.find(n=>n.type==='SJOIN'),outs=circuit.nodes.filter(n=>n.type==='OUTPUT');let ok=v&&ins.some(n=>n.value==='T')&&ins.some(n=>n.value==='F')&&g&&outs.some(n=>v.get(n.id)==='B');$('lessonState').textContent=ok?'✓ VERIFIED — T + F → B':'NOT YET VERIFIED';$('lessonState').style.color=ok?'#80d6a5':'#f2ad69'};
 $('canvas').addEventListener('scroll',drawWires);window.addEventListener('resize',drawWires);
 demo();
 })();
