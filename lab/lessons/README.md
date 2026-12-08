@@ -4,7 +4,7 @@
 
 ## Навчальна послідовність
 
-1. [Урок 1. Як комп’ютер розуміє інформацію](01-understanding-four.md) — чотири стани FOUR, канали TRUTH/FALSITY, SJOIN та SMEET.
+1. [Урок 1. Як комп’ютер розуміє інформацію](01-understanding-four.md) — чотири стани FOUR, канали TRUTH/FALSITY, SJOIN та SMEET.\n2. [Урок 2. Базові логічні оператори FOUR: NOT, AND, OR](02-basic-four-operators.md) — українська версія. [English](02-basic-four-operators.en.md) — English version.
 
 ## Принципи ведення матеріалів
 
