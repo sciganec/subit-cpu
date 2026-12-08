@@ -58,6 +58,66 @@
   <p class="lesson-muted">Наступний крок навчання: дослідити NOT, AND та OR, а потім будувати з базових операторів складені логічні схеми. Лише після цього переходимо до пам’яті, регістрів, ALU та архітектури процесора.</p>
 </section>
 
+
+<section class="curriculum" id="curriculum">
+<style>
+.curriculum{margin:16px 12px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#172331}
+.curriculum h2{margin:0 0 6px;color:var(--cyan);font-size:20px}
+.curriculum .sub{color:var(--muted);margin:0 0 16px;font-size:12px}
+.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 20px}
+.lesson-card{padding:13px;background:#202c3b;border:1px solid var(--line);border-radius:8px}
+.lesson-card h3{margin:0 0 7px;font-size:14px;color:var(--text)}
+.lesson-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.lesson-card a{color:var(--cyan);font-size:12px;text-decoration:none;margin-right:12px}
+.lesson-card a:hover{text-decoration:underline}
+.lesson-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.lesson-controls button.active{border-color:var(--green);background:#174338}
+.course-content{padding:16px;background:#111a26;border:1px solid var(--line);border-radius:8px;max-width:1000px}
+.course-content h3{color:var(--orange);font-size:14px;margin:18px 0 7px}
+.course-content p,.course-content li{font-size:13px}
+.course-content table{border-collapse:collapse;width:100%;font-size:12px;margin:10px 0}
+.course-content th,.course-content td{border:1px solid var(--line);padding:7px;text-align:center}
+.course-content th{color:var(--cyan);background:#202c3b}
+.course-content code{color:var(--cyan);font-family:ui-monospace,monospace}
+.course-content pre{background:#202c3b;padding:12px;border-radius:6px;overflow:auto}
+.course-content .callout{padding:12px;border-left:3px solid var(--green);background:#1c2a38;border-radius:5px}
+@media(max-width:650px){.curriculum{margin:12px}.course-content{padding:10px}}
+</style>
+<h2>06 / LEARNING CENTER — SUBIT-CPU CURRICULUM</h2>
+<p class="sub">Повна навчальна послідовність. Кожен урок доступний українською та англійською; оригінали Markdown зберігаються в репозиторії.</p>
+<div class="lesson-nav">
+ <article class="lesson-card"><h3>Урок 1 · Як комп’ютер розуміє інформацію</h3><p>Чотири стани FOUR, канали TRUTH/FALSITY, SJOIN та SMEET.</p><a href="lessons/01-understanding-four.md" target="_blank">Українська · MD ↗</a><a href="lessons/01-understanding-four.en.md" target="_blank">English · MD ↗</a></article>
+ <article class="lesson-card"><h3>Урок 2 · Базові логічні оператори FOUR</h3><p>NOT, AND, OR, таблиці операторів і складені схеми.</p><a href="lessons/02-basic-four-operators.md" target="_blank">Українська · MD ↗</a><a href="lessons/02-basic-four-operators.en.md" target="_blank">English · MD ↗</a></article>
+</div>
+<div class="lesson-controls" aria-label="Lesson navigation">
+ <button id="courseLesson1" class="active">Урок 1</button><button id="courseLesson2">Урок 2</button>
+ <span class="muted">Мова:</span><button id="courseUk" class="active">Українська</button><button id="courseEn">English</button>
+</div>
+<div class="course-content" id="courseContent" aria-live="polite">
+<h3>Урок 1. Як комп’ютер розуміє інформацію</h3>
+<p>FOUR представляє інформацію двома незалежними каналами свідчень: TRUTH і FALSITY. Порядок бітів — TRUTH, потім FALSITY.</p>
+<table><tr><th>Стан</th><th>Код</th><th>Значення</th></tr><tr><td>N</td><td>00</td><td>Немає обох свідчень</td></tr><tr><td>F</td><td>01</td><td>Лише FALSITY</td></tr><tr><td>T</td><td>10</td><td>Лише TRUTH</td></tr><tr><td>B</td><td>11</td><td>Обидва свідчення</td></tr></table>
+<h3>SJOIN — об'єднання свідчень</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><div class="callout"><code>SJOIN(T,F) = B (11)</code> — обидва типи свідчень зберігаються.</div>
+<h3>SMEET — перетин свідчень</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><div class="callout"><code>SMEET(T,F) = N (00)</code> — жоден канал не має спільного свідчення на обох входах.</div>
+<p>Практика: побудуй схеми SJOIN та SMEET із двох FOUR Input і FOUR Output. Перевір десять неповторюваних пар станів та поясни результат окремо для TRUTH і FALSITY.</p>
+</div>
+<script>
+(()=>{
+const content=document.getElementById('courseContent');
+const buttons={l1:document.getElementById('courseLesson1'),l2:document.getElementById('courseLesson2'),uk:document.getElementById('courseUk'),en:document.getElementById('courseEn')};
+let lesson=1,lang='uk';
+const lessons={
+'1-uk':content.innerHTML,
+'1-en':`<h3>Lesson 1. How Does a Computer Understand Information?</h3><p>FOUR represents information through two independent evidence channels: TRUTH and FALSITY. Bit order is TRUTH first, then FALSITY.</p><table><tr><th>State</th><th>Code</th><th>Meaning</th></tr><tr><td>N</td><td>00</td><td>Neither type of evidence</td></tr><tr><td>F</td><td>01</td><td>FALSITY only</td></tr><tr><td>T</td><td>10</td><td>TRUTH only</td></tr><tr><td>B</td><td>11</td><td>Both types of evidence</td></tr></table><h3>SJOIN — evidence join</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><div class="callout"><code>SJOIN(T,F) = B (11)</code> — both types of evidence are preserved.</div><h3>SMEET — evidence meet</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><div class="callout"><code>SMEET(T,F) = N (00)</code> — neither channel has evidence shared by both inputs.</div><p>Practice: build SJOIN and SMEET circuits using two FOUR Inputs and FOUR Outputs. Test the ten unique unordered pairs and explain the result separately for TRUTH and FALSITY.</p>`,
+'2-uk':`<h3>Урок 2. Базові логічні оператори FOUR: NOT, AND, OR</h3><p>Мета — зрозуміти, як оператори перетворюють два незалежні канали TRUTH і FALSITY. Порядок бітів: TRUTH, потім FALSITY.</p><table><tr><th>Стан</th><th>Код</th><th>TRUTH</th><th>FALSITY</th></tr><tr><td>N</td><td>00</td><td>0</td><td>0</td></tr><tr><td>F</td><td>01</td><td>0</td><td>1</td></tr><tr><td>T</td><td>10</td><td>1</td><td>0</td></tr><tr><td>B</td><td>11</td><td>1</td><td>1</td></tr></table><h3>NOT — обмін каналів</h3><p><code>NOT(t,f) = (f,t)</code>. Таблиця: N→N, F→T, T→F, B→B. N і B залишаються незмінними.</p><h3>AND — кон'юнкція</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><table><tr><th>AND</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>F</td><td>N</td><td>F</td></tr><tr><th>F</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>T</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>B</th><td>F</td><td>F</td><td>B</td><td>B</td></tr></table><h3>OR — диз'юнкція</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><table><tr><th>OR</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>N</td><td>T</td><td>T</td></tr><tr><th>F</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>T</th><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><th>B</th><td>T</td><td>B</td><td>T</td><td>B</td></tr></table><h3>Практика</h3><p>Побудуй схеми NOT, AND та OR. Перевір усі стани, а потім склади схему <code>AND(NOT(A), B)</code>. Перевір пари (T,T), (F,T), (B,N), (N,B). Перед запуском обчисли очікуваний результат.</p><div class="callout">Контрольні питання: чому NOT(B)=B? Чому AND(T,F)=F, а OR(T,F)=T? Чому N не можна ототожнювати з F, а B — з помилкою?</div><p>Наступний крок: композиція операторів і побудова функціональних схем.</p>`,
+'2-en':`<h3>Lesson 2. Basic FOUR Logic Operators: NOT, AND, OR</h3><p>Learn how these operators transform the two independent channels, TRUTH and FALSITY. Bit order: TRUTH first, then FALSITY.</p><table><tr><th>State</th><th>Code</th><th>TRUTH</th><th>FALSITY</th></tr><tr><td>N</td><td>00</td><td>0</td><td>0</td></tr><tr><td>F</td><td>01</td><td>0</td><td>1</td></tr><tr><td>T</td><td>10</td><td>1</td><td>0</td></tr><tr><td>B</td><td>11</td><td>1</td><td>1</td></tr></table><h3>NOT — channel swap</h3><p><code>NOT(t,f) = (f,t)</code>. Mapping: N→N, F→T, T→F, B→B. N and B remain unchanged.</p><h3>AND — conjunction</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><table><tr><th>AND</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>F</td><td>N</td><td>F</td></tr><tr><th>F</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>T</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>B</th><td>F</td><td>F</td><td>B</td><td>B</td></tr></table><h3>OR — disjunction</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><table><tr><th>OR</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>N</td><td>T</td><td>T</td></tr><tr><th>F</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>T</th><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><th>B</th><td>T</td><td>B</td><td>T</td><td>B</td></tr></table><h3>Practice</h3><p>Build NOT, AND, and OR circuits. Test all states, then construct <code>AND(NOT(A), B)</code>. Test (T,T), (F,T), (B,N), and (N,B). Predict each output before evaluating the circuit.</p><div class="callout">Review: Why is NOT(B)=B? Why does AND(T,F)=F while OR(T,F)=T? Why must N not be equated with F, and B not be treated as an error?</div><p>Next: operator composition and functional circuit construction.</p>`
+};
+function draw(){content.innerHTML=lessons[lesson+'-'+lang];buttons.l1.classList.toggle('active',lesson===1);buttons.l2.classList.toggle('active',lesson===2);buttons.uk.classList.toggle('active',lang==='uk');buttons.en.classList.toggle('active',lang==='en')}
+buttons.l1.onclick=()=>{lesson=1;draw()};buttons.l2.onclick=()=>{lesson=2;draw()};buttons.uk.onclick=()=>{lang='uk';draw()};buttons.en.onclick=()=>{lang='en';draw()};draw();
+})();
+</script>
+</section>
+
 <footer><span>SUBIT-CPU / FOUR COMPUTATIONAL FOUNDATION</span><span>DO NOT COLLAPSE — PRESERVE BOTH EVIDENCE CHANNELS</span></footer>
 <script>
 (()=>{
