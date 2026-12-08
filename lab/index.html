@@ -12,53 +12,8 @@
 <main class="layout">
 <aside class="left"><div class="heading">01 / COMPONENT PALETTE</div><div class="group"><h3>SIGNALS</h3><div class="palette"><button data-add="INPUT">＋ FOUR Input</button><button data-add="OUTPUT">＋ FOUR Output</button></div></div><div class="group"><h3>LOGIC OPERATORS</h3><div class="palette"><button data-add="NOT">＋ NOT</button><button data-add="AND">＋ AND</button><button data-add="OR">＋ OR</button><button data-add="SJOIN">＋ SJOIN</button><button data-add="SMEET">＋ SMEET</button></div></div><div class="sideblock"><div class="heading">FOUR ENCODING</div><div class="value">N <span class="bits">00</span></div><div class="value">F <span class="bits">01</span></div><div class="value">T <span class="bits">10</span></div><div class="value">B <span class="bits">11</span></div><p class="hint">Кожен FOUR сигнал має два незалежні канали: TRUTH і FALSITY.</p></div></aside>
 <section class="work"><div class="heading">02 / CIRCUIT CANVAS — BUILD MODE</div><div class="toolbar"><button id="demo">Load demo</button><button id="connect">Connect: OFF</button><button id="step">Step / Evaluate</button><button class="primary" id="run">Run</button><button id="reset">Reset</button><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept="application/json" hidden></div><div class="canvas" id="canvas"><svg id="wires"></svg><div class="nodes" id="nodes"></div></div><div id="message">Виберіть компонент із палітри або завантажте демонстраційну схему.</div><div class="hint">Перетягуйте компоненти. У режимі Connect виберіть вихідний порт, потім цільовий вхід.</div></section>
-<aside class="right"><div class="heading">03 / COMPONENT INSPECTOR</div><div class="sideblock" id="inspector"><span class="muted">Оберіть компонент на робочому полі.</span></div><div class="sideblock"><div class="heading">04 / LOGIC ANALYZER</div><div id="outputs" class="muted">Немає вихідних компонентів.</div><div class="heading" style="margin-top:18px">EVIDENCE TRACE</div><div id="trace" class="muted">Очікування симуляції…</div></div><div class="sideblock"><div class="heading">05 / LEARNING PATH · LESSON 01</div><div class="lesson"><b>Evidence can accumulate</b><p>Створіть два входи T і F, з'єднайте їх із SJOIN, а результат — із FOUR Output. Очікуваний результат: B (11).</p><button id="check">Перевірити схему →</button><p id="lessonState" class="muted">NOT YET VERIFIED</p></div></div></aside>
+<aside class="right"><div class="heading">03 / COMPONENT INSPECTOR</div><div class="sideblock" id="inspector"><span class="muted">Оберіть компонент на робочому полі.</span></div><div class="sideblock"><div class="heading">04 / LOGIC ANALYZER</div><div id="outputs" class="muted">Немає вихідних компонентів.</div><div class="heading" style="margin-top:18px">EVIDENCE TRACE</div><div id="trace" class="muted">Очікування симуляції…</div></div></aside>
 </main>
-<section class="lesson-panel" aria-labelledby="lesson1-title">
-  <style>
-    .lesson-panel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:10px;background:#172331}
-    .lesson-panel h2{font-size:18px;margin:0 0 8px;color:var(--cyan)}
-    .lesson-panel h3{font-size:13px;color:var(--orange);margin:18px 0 7px}
-    .lesson-panel p,.lesson-panel li{font-size:13px;color:var(--text)}
-    .lesson-panel .lesson-muted{color:var(--muted)}
-    .lesson-panel code{color:var(--cyan);font-family:ui-monospace,monospace}
-    .lesson-panel .lesson-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-    .lesson-panel .lesson-state{padding:9px;border:1px solid var(--line);border-radius:7px;text-align:center;background:#202c3b}
-    .lesson-panel .lesson-state b{display:block;font-size:18px;color:var(--cyan)}
-    .lesson-panel .lesson-state span{font-family:ui-monospace,monospace;color:var(--muted)}
-    .lesson-panel .lesson-task{padding:12px;border-left:3px solid var(--green);background:#1c2a38;border-radius:5px}
-    @media(max-width:650px){.lesson-panel .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  </style>
-  <h2 id="lesson1-title">Урок 1. Як комп’ютер розуміє інформацію</h2>
-  <p>Перш ніж будувати процесор, потрібно зрозуміти, як цифрова система представляє та перетворює інформацію. У SUBIT-CPU фундаментом є чотиризначна логіка FOUR.</p>
-  <h3>1. Чотири стани FOUR</h3>
-  <p>Кожен стан утворюється двома незалежними каналами свідчень: <b class="truth">TRUTH</b> та <b class="falsity">FALSITY</b>. Порядок бітів у коді: TRUTH, потім FALSITY.</p>
-  <div class="lesson-grid">
-    <div class="lesson-state"><b>N</b><span>00</span><br><small>немає свідчень</small></div>
-    <div class="lesson-state"><b>F</b><span>01</span><br><small>лише FALSITY</small></div>
-    <div class="lesson-state"><b>T</b><span>10</span><br><small>лише TRUTH</small></div>
-    <div class="lesson-state"><b>B</b><span>11</span><br><small>обидва свідчення</small></div>
-  </div>
-  <p class="lesson-muted">B — повноцінний стан, а не помилка. Він означає, що присутні обидва типи свідчень.</p>
-  <h3>2. Експеримент: накопичення свідчень через SJOIN</h3>
-  <p>На полі побудуй схему з двох FOUR Input, одного SJOIN і одного FOUR Output. Встанови перший вхід у T, другий — у F, а потім натисни Run.</p>
-  <div class="lesson-task"><code>INPUT A (T) ──┐<br>              ├── SJOIN ── OUTPUT<br>INPUT B (F) ──┘</code><p><b>Очікуваний результат: B (11).</b></p><p class="lesson-muted">TRUTH = 1 OR 0 = 1; FALSITY = 0 OR 1 = 1.</p></div>
-  <h3>3. Досліди всі комбінації SJOIN</h3>
-  <p>Послідовно встановлюй пари входів та спостерігай за результатом: N+N, N+F, N+T, N+B, F+F, F+T, F+B, T+T, T+B, B+B.</p>
-  <p>Зверни особливу увагу: <code>N+B=B</code>, <code>F+T=B</code>, <code>T+T=T</code>, <code>F+F=F</code>.</p>
-  <h3>4. Порівняй SJOIN і SMEET</h3>
-  <p>Створи дві окремі гілки від тих самих входів A=T і B=F: одну через SJOIN, іншу через SMEET. Підключи кожну до свого FOUR Output.</p>
-  <div class="lesson-task"><code>SJOIN(T,F) = B (11)<br>SMEET(T,F) = N (00)</code><p>SJOIN об’єднує свідчення через OR в обох каналах. SMEET залишає спільні свідчення через AND в обох каналах.</p></div>
-  <h3>5. Що потрібно засвоїти</h3>
-  <ol>
-    <li>FOUR має два незалежні канали інформації.</li>
-    <li>Логічні оператори перетворюють ці канали за власними правилами.</li>
-    <li>Стан B зберігає одночасну наявність істинного та хибного свідчень.</li>
-  </ol>
-  <p class="lesson-muted">Наступний крок навчання: дослідити NOT, AND та OR, а потім будувати з базових операторів складені логічні схеми. Лише після цього переходимо до пам’яті, регістрів, ALU та архітектури процесора.</p>
-</section>
-
-
 <section class="curriculum" id="curriculum">
 <style>
 .curriculum{margin:16px 12px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#172331}
@@ -70,8 +25,8 @@
 .lesson-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
 .lesson-card a{color:var(--cyan);font-size:12px;text-decoration:none;margin-right:12px}
 .lesson-card a:hover{text-decoration:underline}
-.lesson-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.lesson-controls button.active{border-color:var(--green);background:#174338}
+.lesson-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0;padding:12px;background:#202c3b;border:1px solid var(--line);border-radius:8px}.lesson-controls select{min-width:min(100%,360px);max-width:100%;background:#111a26}.lesson-controls label{font-size:12px}
+.lesson-controls button.active{border-color:var(--green);background:#174338}.lesson-controls button{min-height:38px}
 .course-content{padding:16px;background:#111a26;border:1px solid var(--line);border-radius:8px;max-width:1000px}
 .course-content h3{color:var(--orange);font-size:14px;margin:18px 0 7px}
 .course-content p,.course-content li{font-size:13px}
@@ -85,13 +40,13 @@
 </style>
 <h2>06 / LEARNING CENTER — SUBIT-CPU CURRICULUM</h2>
 <p class="sub">Повна навчальна послідовність. Кожен урок доступний українською та англійською; оригінали Markdown зберігаються в репозиторії.</p>
-<div class="lesson-nav">
- <article class="lesson-card"><h3>Урок 1 · Як комп’ютер розуміє інформацію</h3><p>Чотири стани FOUR, канали TRUTH/FALSITY, SJOIN та SMEET.</p><a href="lessons/01-understanding-four.md" target="_blank">Українська · MD ↗</a><a href="lessons/01-understanding-four.en.md" target="_blank">English · MD ↗</a></article>
- <article class="lesson-card"><h3>Урок 2 · Базові логічні оператори FOUR</h3><p>NOT, AND, OR, таблиці операторів і складені схеми.</p><a href="lessons/02-basic-four-operators.md" target="_blank">Українська · MD ↗</a><a href="lessons/02-basic-four-operators.en.md" target="_blank">English · MD ↗</a></article>
-</div>
-<div class="lesson-controls" aria-label="Lesson navigation">
- <button id="courseLesson1" class="active">Урок 1</button><button id="courseLesson2">Урок 2</button>
- <span class="muted">Мова:</span><button id="courseUk" class="active">Українська</button><button id="courseEn">English</button>
+<div class="lesson-controls" aria-label="Навігація уроками">
+ <label for="courseSelect" class="muted">Оберіть урок:</label>
+ <select id="courseSelect" aria-label="Оберіть урок">
+  <option value="1">Урок 1 — Як комп’ютер розуміє інформацію</option>
+  <option value="2">Урок 2 — Базові логічні оператори FOUR</option>
+ </select>
+ <span class="muted">Мова:</span><button id="courseUk" class="active" type="button">Українська</button><button id="courseEn" type="button">English</button>
 </div>
 <div class="course-content" id="courseContent" aria-live="polite">
 <h3>Урок 1. Як комп’ютер розуміє інформацію</h3>
@@ -104,7 +59,8 @@
 <script>
 (()=>{
 const content=document.getElementById('courseContent');
-const buttons={l1:document.getElementById('courseLesson1'),l2:document.getElementById('courseLesson2'),uk:document.getElementById('courseUk'),en:document.getElementById('courseEn')};
+const lessonSelect=document.getElementById('courseSelect');
+const buttons={uk:document.getElementById('courseUk'),en:document.getElementById('courseEn')};
 let lesson=1,lang='uk';
 const lessons={
 '1-uk':content.innerHTML,
@@ -112,8 +68,8 @@ const lessons={
 '2-uk':`<h3>Урок 2. Базові логічні оператори FOUR: NOT, AND, OR</h3><p>Мета — зрозуміти, як оператори перетворюють два незалежні канали TRUTH і FALSITY. Порядок бітів: TRUTH, потім FALSITY.</p><table><tr><th>Стан</th><th>Код</th><th>TRUTH</th><th>FALSITY</th></tr><tr><td>N</td><td>00</td><td>0</td><td>0</td></tr><tr><td>F</td><td>01</td><td>0</td><td>1</td></tr><tr><td>T</td><td>10</td><td>1</td><td>0</td></tr><tr><td>B</td><td>11</td><td>1</td><td>1</td></tr></table><h3>NOT — обмін каналів</h3><p><code>NOT(t,f) = (f,t)</code>. Таблиця: N→N, F→T, T→F, B→B. N і B залишаються незмінними.</p><h3>AND — кон'юнкція</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><table><tr><th>AND</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>F</td><td>N</td><td>F</td></tr><tr><th>F</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>T</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>B</th><td>F</td><td>F</td><td>B</td><td>B</td></tr></table><h3>OR — диз'юнкція</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><table><tr><th>OR</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>N</td><td>T</td><td>T</td></tr><tr><th>F</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>T</th><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><th>B</th><td>T</td><td>B</td><td>T</td><td>B</td></tr></table><h3>Практика</h3><p>Побудуй схеми NOT, AND та OR. Перевір усі стани, а потім склади схему <code>AND(NOT(A), B)</code>. Перевір пари (T,T), (F,T), (B,N), (N,B). Перед запуском обчисли очікуваний результат.</p><div class="callout">Контрольні питання: чому NOT(B)=B? Чому AND(T,F)=F, а OR(T,F)=T? Чому N не можна ототожнювати з F, а B — з помилкою?</div><p>Наступний крок: композиція операторів і побудова функціональних схем.</p>`,
 '2-en':`<h3>Lesson 2. Basic FOUR Logic Operators: NOT, AND, OR</h3><p>Learn how these operators transform the two independent channels, TRUTH and FALSITY. Bit order: TRUTH first, then FALSITY.</p><table><tr><th>State</th><th>Code</th><th>TRUTH</th><th>FALSITY</th></tr><tr><td>N</td><td>00</td><td>0</td><td>0</td></tr><tr><td>F</td><td>01</td><td>0</td><td>1</td></tr><tr><td>T</td><td>10</td><td>1</td><td>0</td></tr><tr><td>B</td><td>11</td><td>1</td><td>1</td></tr></table><h3>NOT — channel swap</h3><p><code>NOT(t,f) = (f,t)</code>. Mapping: N→N, F→T, T→F, B→B. N and B remain unchanged.</p><h3>AND — conjunction</h3><p>TRUTH(out) = TRUTH(A) AND TRUTH(B); FALSITY(out) = FALSITY(A) OR FALSITY(B).</p><table><tr><th>AND</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>F</td><td>N</td><td>F</td></tr><tr><th>F</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>T</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>B</th><td>F</td><td>F</td><td>B</td><td>B</td></tr></table><h3>OR — disjunction</h3><p>TRUTH(out) = TRUTH(A) OR TRUTH(B); FALSITY(out) = FALSITY(A) AND FALSITY(B).</p><table><tr><th>OR</th><th>N</th><th>F</th><th>T</th><th>B</th></tr><tr><th>N</th><td>N</td><td>N</td><td>T</td><td>T</td></tr><tr><th>F</th><td>N</td><td>F</td><td>T</td><td>B</td></tr><tr><th>T</th><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><th>B</th><td>T</td><td>B</td><td>T</td><td>B</td></tr></table><h3>Practice</h3><p>Build NOT, AND, and OR circuits. Test all states, then construct <code>AND(NOT(A), B)</code>. Test (T,T), (F,T), (B,N), and (N,B). Predict each output before evaluating the circuit.</p><div class="callout">Review: Why is NOT(B)=B? Why does AND(T,F)=F while OR(T,F)=T? Why must N not be equated with F, and B not be treated as an error?</div><p>Next: operator composition and functional circuit construction.</p>`
 };
-function draw(){content.innerHTML=lessons[lesson+'-'+lang];buttons.l1.classList.toggle('active',lesson===1);buttons.l2.classList.toggle('active',lesson===2);buttons.uk.classList.toggle('active',lang==='uk');buttons.en.classList.toggle('active',lang==='en')}
-buttons.l1.onclick=()=>{lesson=1;draw()};buttons.l2.onclick=()=>{lesson=2;draw()};buttons.uk.onclick=()=>{lang='uk';draw()};buttons.en.onclick=()=>{lang='en';draw()};draw();
+function draw(){content.innerHTML=lessons[lesson+'-'+lang];lessonSelect.value=String(lesson);buttons.uk.classList.toggle('active',lang==='uk');buttons.en.classList.toggle('active',lang==='en')}
+lessonSelect.addEventListener('change',()=>{lesson=Number(lessonSelect.value);draw()});buttons.uk.onclick=()=>{lang='uk';draw()};buttons.en.onclick=()=>{lang='en';draw()};draw();
 })();
 </script>
 </section>
