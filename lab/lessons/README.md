@@ -1,14 +1,23 @@
 # SUBIT-CPU LAB — Lessons
 
-Цей каталог містить навчальну програму SUBIT-CPU у форматі Markdown.
+This directory contains the SUBIT-CPU learning curriculum in Markdown.
 
-## Навчальна послідовність
+## Learning sequence
 
-1. [Урок 1. Як комп’ютер розуміє інформацію](01-understanding-four.md) — чотири стани FOUR, канали TRUTH/FALSITY, SJOIN та SMEET.\n2. [Урок 2. Базові логічні оператори FOUR: NOT, AND, OR](02-basic-four-operators.md) — українська версія. [English](02-basic-four-operators.en.md) — English version.
+### Lesson 1 — Understanding Information in a Computer
+- [Українська версія](01-understanding-four.md)
+- [English version](01-understanding-four.en.md)
+- Topics: the four FOUR states, TRUTH/FALSITY channels, SJOIN, and SMEET.
 
-## Принципи ведення матеріалів
+### Lesson 2 — Basic FOUR Logic Operators: NOT, AND, OR
+- [Українська версія](02-basic-four-operators.md)
+- [English version](02-basic-four-operators.en.md)
+- Topics: channel negation, conjunction, disjunction, truth tables, and compound circuits.
 
-- Кожен урок зберігається окремим Markdown-файлом із порядковим номером.
-- Уроки мають практичні завдання, які виконуються в інтерактивному SUBIT-CPU LAB.
-- Формули подаються у звичайному тексті та Unicode; LaTeX не використовується.
-- Нові уроки спираються на поняття, визначені в попередніх, і не приховують невирішені технічні обмеження симулятора.
+## Documentation principles
+
+- Each lesson is stored in a separate, sequentially numbered Markdown file.
+- Every lesson is maintained in Ukrainian and English, with matching structure, definitions, formulas, and practical exercises.
+- Lessons include practical tasks for the interactive SUBIT-CPU LAB.
+- Formulas use plain text and Unicode; LaTeX is not used.
+- New lessons build on concepts established in earlier lessons and do not conceal unresolved simulator limitations.
