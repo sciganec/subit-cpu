@@ -14,6 +14,11 @@ This directory contains the SUBIT-CPU learning curriculum in Markdown.
 - [English version](02-basic-four-operators.en.md)
 - Topics: channel negation, conjunction, disjunction, truth tables, and compound circuits.
 
+### Lesson 3 — Composition and Functional Circuits
+- [Українська версія](03-composition-and-circuits.md)
+- [English version](03-composition-and-circuits.en.md)
+- Topics: compound expressions, sequential transformations, branching, computational graphs, and circuit verification.
+
 ## Documentation principles
 
 - Each lesson is stored in a separate, sequentially numbered Markdown file.
