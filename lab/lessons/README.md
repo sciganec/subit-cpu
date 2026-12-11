@@ -19,6 +19,11 @@ This directory contains the SUBIT-CPU learning curriculum in Markdown.
 - [English version](03-composition-and-circuits.en.md)
 - Topics: compound expressions, sequential transformations, branching, computational graphs, and circuit verification.
 
+### Lesson 4 — Functional Completeness and Building Logic Blocks
+- [Українська версія](04-functional-completeness.md)
+- [English version](04-functional-completeness.en.md)
+- Topics: functional completeness relative to a value domain, NAND and NOR construction, NAND-only Boolean circuits, and the distinction between Boolean completeness and FOUR expressiveness.
+
 ## Documentation principles
 
 - Each lesson is stored in a separate, sequentially numbered Markdown file.
