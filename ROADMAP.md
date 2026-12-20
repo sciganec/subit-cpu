@@ -35,7 +35,7 @@ Re-measure planner thresholds on other state sizes, topologies, and hardware; di
 Gate: planner regret ≤10% out of sample; parallel scaling no worse than the raw bitset baseline.
 
 ## v0.8 — Decision corpus and API stabilisation
-**Status: held-out simulation PASS after threshold fix; real corpus OPEN.** Held-out regimes first failed (correlation threshold 0.85 missed rho=0.7), passed at 0.80. API freeze candidate in `docs/api-v0.8.md`. The real-corpus gate cannot pass on simulation.
+**Status: real-corpus gate PASS on CIFAR-10H (2026-12-20); API freeze candidate.** Held-out simulation first failed (correlation threshold 0.85 missed rho=0.7), passed at 0.80. On CIFAR-10H the agreement-rate correlation proxy broke (0.923 from accurate annotators, FOUR mode failed); planner selection by calibration-half decision cost restored parity with the best alternative (0.0186). See `research/2026-12-20-belnap-cpu/CORPUS_uk.md`. One corpus, one task; fact-checking corpora untested.
 Validate the decision layer on a real corpus instead of simulation; freeze the core API shape and compatibility policy; SUBIT-IR only if a consumer needs it, with typed operations and rejection of invalid programs before execution.
 
 Gate: decision-cost advantage or parity reproduced on the corpus; API changes after this stage require a version bump.
