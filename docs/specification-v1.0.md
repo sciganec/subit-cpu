@@ -96,7 +96,10 @@ version bump.
 
 ## 8. Open obligations (honest list)
 
-- One real corpus, one task; fact-checking-type corpora untested.
+- Two real corpora (CIFAR-10H; FACTors fact-checking, leave-one-out
+  protocol, `research/2026-12-20-belnap-cpu/FACTORS_uk.md`): parity
+  held in both, via calibration-cost policy selection; pure FOUR
+  lost 3x on FACTors because graded verdicts are not B evidence.
 - Differentiation claim is parity-level; a workload where B/N routing
   demonstrably beats assembled alternatives is still open.
 - Parallel backend, SUBIT-IR, optimizer, compression engine, and
