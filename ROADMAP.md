@@ -1,30 +1,44 @@
 # SUBIT-CPU Roadmap
 
-This roadmap is an evidence-gated sequence, not a promise that every proposed backend will ship.
+This roadmap is an evidence-gated sequence, not a promise that every proposed backend will ship. Each stage states its gate before the work; a failed gate narrows the claims or closes the branch, it does not weaken the baseline.
 
 ## v0.2 — Architectural baseline
-**Status: specified.** Define architecture, state-transition semantics, IR direction, iterative execution, compression obligations, validation levels, and benchmark protocol.
+**Status: specified.** Architecture, state-transition semantics, IR direction, iterative execution, compression obligations, validation levels, and benchmark protocol.
 
 ## v0.3 — Evidence runtime
 **Status: prototyped and tested in part (2026-12-20).** Direction selected by the gated experiment roadmap R1–R9 (`research/2026-12-20-belnap-cpu/`); see `docs/specification-v0.3.md`. The prototype library in `runtime/` supports typed FOUR state, monotone accumulation, planar/sparse/worklist backends with a measured planner, optional weighted sidecar, and B/N decision routing. Maze, cellular automaton, and graph reachability consumers pass differential checks against scalar references.
 
-Still open from the original v0.3 contract: invariant validation, atomic publication, exact fixed-point detection, structured execution reports, and an independent reference interpreter. Main open risk: proving differentiation against assembled alternatives (CRDT, Datalog, semiring provenance, weighted-only) on one real end-to-end workload.
+Closed by evidence (specification §2): native FOUR processor, pure FOUR decision layer, planar as universal backend, four-level signalling in this project, functional-completeness claims for FOUR primitives.
 
-## v0.4 — SUBIT-IR and execution policies
-Define typed operations, effects, dependencies, loops, and control-flow regions. Reject invalid programs before execution. Add batch/vector execution only where semantics permit.
+## v0.4 — Differentiation proof
+**Status: gate passed on first workload (2026-12-20), simulation only.** Runtime tied the best assembled alternative in all 5 regimes by adapting policy to correlation and follow-up costs; doctrinal B-always-escalate routing failed first and was replaced by cost-based routing. See `research/2026-12-20-belnap-cpu/DIFFERENTIATION_uk.md`. Real-corpus confirmation remains v0.8.
+End-to-end streaming workload where B/N routing matters (multi-source fact verification with deadlines, escalation and ask-more follow-ups), compared against competently assembled alternatives: weighted-only log-odds, Kleene/NULL semantics, and counter-CRDT majority. Full cost: decision errors, follow-up costs, and state/merge behaviour.
 
-## v0.5 — State compression
-Implement encode/decode contracts and exact, observational, or approximate equivalence classes. Validate against uncompressed references and include conversion cost.
+Gate: the runtime must not lose to the best assembled alternative by more than 5% decision cost in any regime, and must win at least one regime, while providing typed routing and coordination-free merge in one contract. Failure narrows the project claim to a typed library over commodity parts.
 
-## v0.6 — Adaptive execution planner
-Filter by semantic eligibility before cost comparison. Distinguish measured, estimated, and unknown costs. Record decisions and safe fallback behavior.
+## v0.5 — Provenance, reputation, retraction
+**Status: reputation prototype measured (2026-12-20); retraction open.** Learned source weights cut decision cost by 85% under adversarial sources and 11% under sparse heterogeneity, slightly hurt under uniform known reliability, and did not help under high correlation.
+Source identity and reputation learning from resolved escalations; retraction semantics that do not break monotone merge (epoch/versioned reports). FOUR state alone does not encode origin; this stage designs the subsystem the specification requires.
 
-## v0.7 — Parallel execution
-Add parallelism only with defined dependencies, conflict handling, synchronization, deterministic reductions where promised, and differential validation.
+Gate: reputation weighting must beat the plain sidecar under heterogeneous/adversarial sources, and retraction must preserve replica convergence in property tests.
+
+## v0.6 — Contract completion
+Close the remaining v0.2 runtime contract in the library: invariant validation, atomic publication, exact fixed-point detection, structured execution reports, independent reference interpreter, unit/property/differential test suite.
+
+Gate: all consumers run through the structured contract; differential tests cover every public operation.
+
+## v0.7 — Planner out of sample and parallel execution
+Re-measure planner thresholds on other state sizes, topologies, and hardware; distinguish measured, estimated, and unknown costs; record planner decisions. Parallel merge/propagation only with defined dependencies, deterministic reductions where promised, and differential validation.
+
+Gate: planner regret ≤10% out of sample; parallel scaling no worse than the raw bitset baseline.
+
+## v0.8 — Decision corpus and API stabilisation
+Validate the decision layer on a real corpus instead of simulation; freeze the core API shape and compatibility policy; SUBIT-IR only if a consumer needs it, with typed operations and rejection of invalid programs before execution.
+
+Gate: decision-cost advantage or parity reproduced on the corpus; API changes after this stage require a version bump.
 
 ## Experimental track — Weight-space backend
 Prototype a narrow deterministic workload independently of the core milestones. Record generated artifacts, parameter count, loop count, generation and runtime cost, memory, input bounds, reference accuracy, and failures. Do not make the core depend on it.
 
 ## v1.0 — Stable runtime
-Release when the core API, IR compatibility policy, execution semantics, validation suite, and benchmark protocol are stable. Experimental backends need not graduate for v1.0.
-
+Release when the core API, execution semantics, validation suite, and benchmark protocol are stable, and the v0.4 differentiation gate has passed. Experimental backends need not graduate for v1.0.
