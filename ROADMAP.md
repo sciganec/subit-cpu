@@ -23,7 +23,7 @@ Source identity and reputation learning from resolved escalations; retraction se
 Gate: reputation weighting must beat the plain sidecar under heterogeneous/adversarial sources, and retraction must preserve replica convergence in property tests.
 
 ## v0.6 — Contract completion
-**Status: mostly done (2026-12-20).** `sf_validate`, structured `SfReport`, atomic `sf_publish`, exact `sf_fixed_point`, differential tests for every public operation (`runtime/tests.c`, PASS). Independent reference interpreter still open.
+**Status: done (2026-12-20).** `sf_validate`, structured `SfReport`, atomic `sf_publish`, exact `sf_fixed_point`, differential tests for every public operation (`runtime/tests.c`, PASS), and an independent scalar reference interpreter (`runtime/subit_ref.h/.c`) differentially tested against the library.
 Close the remaining v0.2 runtime contract in the library: invariant validation, atomic publication, exact fixed-point detection, structured execution reports, independent reference interpreter, unit/property/differential test suite.
 
 Gate: all consumers run through the structured contract; differential tests cover every public operation.

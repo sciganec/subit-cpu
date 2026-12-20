@@ -21,6 +21,7 @@ backend'и planar / sparse / scalar-worklist за planner'ом.
 - `subit_prov.h` / `subit_prov.c` — provenance-підсистема: незмінні записи
   звітів, tombstone-ретракція, merge об'єднанням множин, похідний
   FOUR-вид, репутація джерел за розв'язаними твердженнями.
+- `subit_ref.h` / `subit_ref.c` — незалежний скалярний reference interpreter: текстова програма, регістри-байтові масиви, семантика з визначень (t,f); еталон для диференційних тестів.
 - `tests.c` — диференційні/property тести кожної публічної операції,
   включно з provenance (збірка з `-lm`).
 - `consumers.c` — перші споживачі з перевіркою проти скалярних еталонів:
@@ -33,7 +34,7 @@ backend'и planar / sparse / scalar-worklist за planner'ом.
 ```sh
 gcc -O3 -march=native -Wall -Wextra -o consumers consumers.c subit_four.c
 ./consumers
-gcc -O2 -Wall -Wextra -o tests tests.c subit_four.c subit_prov.c -lm
+gcc -O2 -Wall -Wextra -o tests tests.c subit_four.c subit_prov.c subit_ref.c -lm
 ./tests
 ```
 

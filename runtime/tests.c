@@ -3,6 +3,7 @@
  */
 #include "subit_four.h"
 #include "subit_prov.h"
+#include "subit_ref.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +15,12 @@ static uint64_t rng(void) {
     return x * 0x2545F4914F6CDD1DULL;
 }
 static int fails = 0;
+char *ref_capture_buf = 0;
+static void ref_emit_capture(const char *line, void *ctx) {
+    (void)ctx;
+    strcat(ref_capture_buf, line);
+    strcat(ref_capture_buf, "\n");
+}
 #define CHECK(cond, name) do { \
     if (!(cond)) { printf("FAIL %s\n", name); fails++; } \
 } while (0)
@@ -149,6 +156,51 @@ int main(void) {
         CHECK(w[0] > 2.0 && w[1] < -2.0, "prov reputation signs");
         sf_log_free(l1); sf_log_free(l2); sf_log_free(ref); sf_log_free(lr);
         sf_free(s1); sf_free(sref);
+    }
+
+    /* reference interpreter differential vs library */
+    {
+        static char captured[8192];
+        captured[0] = 0;
+        /* build a random program and the library equivalent */
+        const size_t m = 500;
+        SfState *R[3];
+        for (int r = 0; r < 3; r++) R[r] = sf_new(m, 1);
+        char prog[65536]; size_t off = 0;
+        off += snprintf(prog + off, sizeof prog - off, "STATE %zu\n", m);
+        const char *vn[4] = {"N", "F", "T", "B"};
+        for (int k = 0; k < 800; k++) {
+            int r = rng() % 2, i = rng() % m, v = 1 + rng() % 3;
+            off += snprintf(prog + off, sizeof prog - off,
+                            "REPORT %d %d %s\n", r, i, vn[v]);
+            sf_report(R[r], i, (SfValue)v);
+        }
+        const char *ops[4] = {"AND", "OR", "SJOIN", "SMEET"};
+        int o = rng() % 4;
+        off += snprintf(prog + off, sizeof prog - off, "%s 2 0 1\n", ops[o]);
+        if (o == 0) sf_and(R[0], R[1], R[2]);
+        else if (o == 1) sf_or(R[0], R[1], R[2]);
+        else if (o == 2) sf_sjoin(R[0], R[1], R[2]);
+        else sf_smeet(R[0], R[1], R[2]);
+        off += snprintf(prog + off, sizeof prog - off,
+                        "COUNTS 2\nDECIDE 0 7 2\nDECIDE 2 7 0\n");
+        char err[64] = {0};
+        ref_capture_buf = captured;
+        int rc = sf_ref_run(prog, ref_emit_capture, 0, err, sizeof err);
+        CHECK(rc == 0, "ref runs capture");
+        uint64_t c[4]; sf_counts(R[2], c);
+        char want[128];
+        snprintf(want, sizeof want, "COUNTS 2 %llu %llu %llu %llu",
+                 (unsigned long long)c[0], (unsigned long long)c[1],
+                 (unsigned long long)c[2], (unsigned long long)c[3]);
+        CHECK(strstr(captured, want) != NULL, "ref counts match library");
+        const char *dn[4] = {"ACT_T", "ACT_F", "ESCALATE", "ASK_MORE"};
+        snprintf(want, sizeof want, "DECIDE 0 7 %s", dn[sf_decide(R[0], 7, 2)]);
+        CHECK(strstr(captured, want) != NULL, "ref decide match library");
+        /* error reporting */
+        rc = sf_ref_run("STATE 10\nBOGUS 1\n", 0, 0, err, sizeof err);
+        CHECK(rc == 2, "ref error line");
+        for (int r = 0; r < 3; r++) sf_free(R[r]);
     }
 
     printf(fails ? "TESTS FAIL (%d)\n" : "TESTS PASS\n", fails);
