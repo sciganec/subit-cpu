@@ -18,9 +18,10 @@ Frozen surface:
   routing policy above it may evolve).
 - Contract: `sf_validate`, `sf_publish`, `sf_fixed_point`.
 
-Not frozen: provenance/reputation/retraction subsystem API (v0.5 design
-exists as records + tombstones, no C API yet), parallel execution,
-SUBIT-IR. These enter additively or not at all.
+Additive since the freeze candidate: provenance subsystem
+(`runtime/subit_prov.h`: `SfLog`, `sf_log_add`, `sf_log_retract`,
+`sf_log_merge`, `sf_log_derive`, `sf_log_reputation`). Not frozen:
+parallel execution, SUBIT-IR. These enter additively or not at all.
 
 Compatibility policy: a breaking change bumps the minor version before
 v1.0 and the major version after; the specification records which

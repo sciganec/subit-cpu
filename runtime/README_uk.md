@@ -18,6 +18,11 @@ backend'и planar / sparse / scalar-worklist за planner'ом.
   AND/OR/SJOIN/SMEET/NOT, лічильники T/F/B/N, planner sparse/planar
   (поріг K < n/256, виміряно в R3), маршрутизація рішень
   ACT / ESCALATE (B) / ASK_MORE (N) з опційним sidecar-margin.
+- `subit_prov.h` / `subit_prov.c` — provenance-підсистема: незмінні записи
+  звітів, tombstone-ретракція, merge об'єднанням множин, похідний
+  FOUR-вид, репутація джерел за розв'язаними твердженнями.
+- `tests.c` — диференційні/property тести кожної публічної операції,
+  включно з provenance (збірка з `-lm`).
 - `consumers.c` — перші споживачі з перевіркою проти скалярних еталонів:
   лабіринт (двостороння досяжність, B — зона зустрічі), Conway Life на
   bit-plane (3.4 Gcell/s на 1024×1024), графова досяжність CSR із
@@ -28,6 +33,8 @@ backend'и planar / sparse / scalar-worklist за planner'ом.
 ```sh
 gcc -O3 -march=native -Wall -Wextra -o consumers consumers.c subit_four.c
 ./consumers
+gcc -O2 -Wall -Wextra -o tests tests.c subit_four.c subit_prov.c -lm
+./tests
 ```
 
 ## Межі прототипу

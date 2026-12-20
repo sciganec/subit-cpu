@@ -2,6 +2,7 @@
  * Build: gcc -O2 -Wall -Wextra -o tests tests.c subit_four.c
  */
 #include "subit_four.h"
+#include "subit_prov.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -100,6 +101,55 @@ int main(void) {
     /* validation catches padding corruption */
     chain->t[chain->words - 1] |= (1ULL << 63);
     if (chain->n % 64) CHECK(sf_validate(chain) & 1, "validate padding");
+
+    /* provenance: merge convergence + retraction + reputation */
+    {
+        SfLog *l1 = sf_log_new(), *l2 = sf_log_new(), *ref = sf_log_new();
+        for (uint64_t id = 0; id < 2000; id++) {
+            SfRecord rec = {id, (uint32_t)(rng() % 100),
+                            (uint32_t)(rng() % 5), 0,
+                            (uint8_t)(1 + rng() % 3)};
+            sf_log_add(ref, rec);
+            if (id % 2) sf_log_add(l1, rec); else sf_log_add(l2, rec);
+            if (id % 7 == 0) { sf_log_retract(ref, id); sf_log_retract(l1, id); }
+        }
+        /* duplicate add is idempotent */
+        SfRecord dup = {0, 0, 0, 0, SF_T};
+        CHECK(sf_log_add(ref, dup) == 0, "prov duplicate idempotent");
+        /* tombstone before report */
+        sf_log_retract(l2, 999999);
+        SfRecord late = {999999, 0, 0, 0, SF_T};
+        sf_log_add(l2, late);
+        CHECK(sf_log_active(l2) == sf_log_records(l2) - 1,
+              "prov tombstone before report");
+        sf_log_merge(l1, l2);
+        sf_log_merge(l2, l1);
+        SfState *s1 = sf_new(100, 1), *sref = sf_new(100, 1);
+        sf_log_derive(l1, s1);
+        sf_log_derive(ref, sref);
+        uint64_t c1[4], cref[4];
+        sf_counts(s1, c1); sf_counts(sref, cref);
+        /* l1 has one extra tombstoned record, views must match */
+        CHECK(!memcmp(c1, cref, sizeof c1), "prov merge convergence");
+        CHECK(sf_validate(s1) == 0, "prov derived valid");
+        /* reputation: source 0 always right, source 1 always wrong */
+        SfLog *lr = sf_log_new();
+        int8_t truth[100];
+        for (int i = 0; i < 100; i++) truth[i] = i % 2;
+        for (uint64_t id = 0; id < 100; id++) {
+            SfRecord good = {10000 + id, (uint32_t)id, 0, 0,
+                             (uint8_t)(truth[id] ? SF_T : SF_F)};
+            SfRecord bad = {20000 + id, (uint32_t)id, 1, 0,
+                            (uint8_t)(truth[id] ? SF_F : SF_T)};
+            sf_log_add(lr, good); sf_log_add(lr, bad);
+        }
+        double w[2] = {0, 0};
+        CHECK(sf_log_reputation(lr, truth, 100, w, 2) == 2,
+              "prov reputation sources");
+        CHECK(w[0] > 2.0 && w[1] < -2.0, "prov reputation signs");
+        sf_log_free(l1); sf_log_free(l2); sf_log_free(ref); sf_log_free(lr);
+        sf_free(s1); sf_free(sref);
+    }
 
     printf(fails ? "TESTS FAIL (%d)\n" : "TESTS PASS\n", fails);
     return fails != 0;
