@@ -8,9 +8,9 @@ It is not limited to a FOUR-valued virtual processor. FOUR is one logic domain h
 
 ## Status
 
-v0.3 direction selected by experiment (2026-12-20): SUBIT-CPU is a software **evidence runtime** on binary hardware — FOUR semantics as the external contract, weighted sidecar as optional internal precision, planar/sparse/scalar-worklist backends chosen by a planner, and a decision layer that routes conflicting evidence (B) and absent evidence (N) differently.
+v1.0 stable runtime (2026-12-20): SUBIT-CPU is a software **evidence runtime** on binary hardware — FOUR semantics as the external contract, weighted sidecar as optional internal precision, provenance log with tombstone retraction and source reputation, planar/sparse/scalar-worklist backends chosen by a planner, and a decision layer that routes conflicting evidence (B) and absent evidence (N) differently. See [specification v1.0](docs/specification-v1.0.md) and [release notes](docs/release-v1.0.md).
 
-The repository contains the v0.2 architectural baseline, the [v0.3 specification](docs/specification-v0.3.md), a prototype runtime library with first consumers in [runtime/](runtime/), and the gated experiment roadmap R1–R9 with results in [research/2026-12-20-belnap-cpu/](research/2026-12-20-belnap-cpu/). A native FOUR processor as a classical-CPU replacement was investigated and closed negatively on evidence (same gates, same bytes, no functional completeness); see the v0.3 specification §2 for closed branches. The optimizer, compression engine, and weight-space backend remain unimplemented.
+The repository contains the v0.2 architectural baseline, the [v1.0 specification](docs/specification-v1.0.md) (superseding v0.3), the runtime library with provenance subsystem, reference interpreter, tests and consumers in [runtime/](runtime/), and the gated experiment record R1–R9 plus roadmap stages v0.4–v0.8 with results in [research/2026-12-20-belnap-cpu/](research/2026-12-20-belnap-cpu/). A native FOUR processor as a classical-CPU replacement was investigated and closed negatively on evidence (same gates, same bytes, no functional completeness); see the v1.0 specification §2 for closed branches. The optimizer, compression engine, parallel backend, SUBIT-IR, and weight-space backend remain unimplemented and unclaimed.
 
 ## Core model
 
@@ -41,7 +41,9 @@ The program (transition rule and execution policy) is separate from state (domai
 ## Documentation
 
 ### Normative and architectural
-- [SUBIT-CPU v0.3 Specification — Evidence Runtime](docs/specification-v0.3.md)
+- [SUBIT-CPU v1.0 Specification — Evidence Runtime](docs/specification-v1.0.md)
+- [SUBIT-CPU v1.0 Release Notes](docs/release-v1.0.md)
+- [SUBIT-CPU v0.3 Specification](docs/specification-v0.3.md) (superseded by v1.0)
 - [SUBIT-CPU v0.2 Specification](docs/specification-v0.2.md) (architectural baseline)
 - [Architecture](docs/architecture.md)
 - [State Transition Systems](docs/state-transition-systems.md)
@@ -75,7 +77,7 @@ The program (transition rule and execution policy) is separate from state (domai
 
 ## Implementation status
 
-The v0.3 prototype library (`runtime/subit_four.h/.c`) implements typed FOUR state in bit-plane representation, monotone report accumulation, streaming AND/OR/SJOIN/SMEET/NOT, T/F/B/N counts, a sparse/planar planner with measured threshold, and ACT/ESCALATE/ASK_MORE decision routing with an optional weighted sidecar. First consumers in `runtime/consumers.c` — maze two-sided reachability, Conway Life on bit-planes, and CSR graph reachability with conflict — are checked against independent scalar references. Structured results, invariant validation, atomic publication, and exact fixed-point detection from the v0.2 contract are not yet implemented; see the v0.3 specification §8 for open obligations.
+The v1.0 library (`runtime/subit_four.h/.c`) implements typed FOUR state in bit-plane representation, monotone report accumulation, streaming AND/OR/SJOIN/SMEET/NOT, T/F/B/N counts, a sparse/planar planner with measured threshold, ACT/ESCALATE/ASK_MORE decision routing with an optional weighted sidecar, structured results, invariant validation, atomic publication, and exact fixed-point detection. The provenance subsystem (`runtime/subit_prov.h/.c`) adds immutable report records, tombstone retraction, coordination-free merge, and source reputation; the scalar reference interpreter (`runtime/subit_ref.h/.c`) is the independent semantic reference for differential tests (`runtime/tests.c`). Consumers in `runtime/consumers.c` — maze two-sided reachability, Conway Life on bit-planes, and CSR graph reachability with conflict — are checked against independent scalar references. See the v1.0 specification §8 for open obligations.
 
 ## Non-goals
 

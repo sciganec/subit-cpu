@@ -44,4 +44,5 @@ Gate: decision-cost advantage or parity reproduced on the corpus; API changes af
 Prototype a narrow deterministic workload independently of the core milestones. Record generated artifacts, parameter count, loop count, generation and runtime cost, memory, input bounds, reference accuracy, and failures. Do not make the core depend on it.
 
 ## v1.0 — Stable runtime
+**Status: released (2026-12-20).** All gates v0.4–v0.8 passed at least once with caveats recorded; see `docs/specification-v1.0.md` and `docs/release-v1.0.md`. Differentiation claim is parity plus adaptivity plus typed contract, not superiority. Open after v1.0: fact-checking-type corpus, a workload where B/N routing demonstrably wins, parallel backend, SUBIT-IR (only if a consumer needs it).
 Release when the core API, execution semantics, validation suite, and benchmark protocol are stable, and the v0.4 differentiation gate has passed. Experimental backends need not graduate for v1.0.
