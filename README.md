@@ -8,7 +8,9 @@ It is not limited to a FOUR-valued virtual processor. FOUR is one logic domain h
 
 ## Status
 
-The repository currently contains the v0.2 architectural and implementation documentation. This is a specification baseline, not evidence that the runtime, optimizer, compression engine, parallel executor, or weight-space backend have been implemented or benchmarked.
+v0.3 direction selected by experiment (2026-12-20): SUBIT-CPU is a software **evidence runtime** on binary hardware — FOUR semantics as the external contract, weighted sidecar as optional internal precision, planar/sparse/scalar-worklist backends chosen by a planner, and a decision layer that routes conflicting evidence (B) and absent evidence (N) differently.
+
+The repository contains the v0.2 architectural baseline, the [v0.3 specification](docs/specification-v0.3.md), a prototype runtime library with first consumers in [runtime/](runtime/), and the gated experiment roadmap R1–R9 with results in [research/2026-12-20-belnap-cpu/](research/2026-12-20-belnap-cpu/). A native FOUR processor as a classical-CPU replacement was investigated and closed negatively on evidence (same gates, same bytes, no functional completeness); see the v0.3 specification §2 for closed branches. The optimizer, compression engine, and weight-space backend remain unimplemented.
 
 ## Core model
 
@@ -39,7 +41,8 @@ The program (transition rule and execution policy) is separate from state (domai
 ## Documentation
 
 ### Normative and architectural
-- [SUBIT-CPU v0.2 Specification](docs/specification-v0.2.md)
+- [SUBIT-CPU v0.3 Specification — Evidence Runtime](docs/specification-v0.3.md)
+- [SUBIT-CPU v0.2 Specification](docs/specification-v0.2.md) (architectural baseline)
 - [Architecture](docs/architecture.md)
 - [State Transition Systems](docs/state-transition-systems.md)
 - [SUBIT-IR](docs/subit-ir.md)
@@ -70,13 +73,13 @@ The program (transition rule and execution policy) is separate from state (domai
 - **Explicit semantics.** Synchronous/asynchronous updates, determinism, termination, and partial results must be declared.
 - **Backends are alternatives, not identities.** They are implementations of a shared contract.
 
-## Initial implementation target
+## Implementation status
 
-Start with a small sequential runtime for deterministic state transitions, invariant validation, atomic state publication, exact fixed-point detection, bounded cycle detection, structured results, and reference-based validation. Candidate workloads are maze wavefront propagation, cellular automata, and graph reachability.
+The v0.3 prototype library (`runtime/subit_four.h/.c`) implements typed FOUR state in bit-plane representation, monotone report accumulation, streaming AND/OR/SJOIN/SMEET/NOT, T/F/B/N counts, a sparse/planar planner with measured threshold, and ACT/ESCALATE/ASK_MORE decision routing with an optional weighted sidecar. First consumers in `runtime/consumers.c` — maze two-sided reachability, Conway Life on bit-planes, and CSR graph reachability with conflict — are checked against independent scalar references. Structured results, invariant validation, atomic publication, and exact fixed-point detection from the v0.2 contract are not yet implemented; see the v0.3 specification §8 for open obligations.
 
 ## Non-goals
 
-- Replacing general-purpose CPUs, compilers, or programming languages.
+- Replacing general-purpose CPUs, compilers, or programming languages. A native FOUR processor was investigated and closed negatively; SUBIT-CPU runs on binary hardware.
 - Claiming universal speed advantage.
 - Treating weight-space execution as inherently superior to native code.
 - Treating SUBIT-64 and FOUR as interchangeable.

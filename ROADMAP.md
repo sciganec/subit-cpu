@@ -5,10 +5,10 @@ This roadmap is an evidence-gated sequence, not a promise that every proposed ba
 ## v0.2 — Architectural baseline
 **Status: specified.** Define architecture, state-transition semantics, IR direction, iterative execution, compression obligations, validation levels, and benchmark protocol.
 
-## v0.3 — Minimal sequential runtime
-MUST support typed state, deterministic snapshot transitions, invariant validation, atomic publication, exact fixed-point detection, iteration/time limits, and structured execution reports. SHOULD include bounded cycle detection and an independent reference interpreter.
+## v0.3 — Evidence runtime
+**Status: prototyped and tested in part (2026-12-20).** Direction selected by the gated experiment roadmap R1–R9 (`research/2026-12-20-belnap-cpu/`); see `docs/specification-v0.3.md`. The prototype library in `runtime/` supports typed FOUR state, monotone accumulation, planar/sparse/worklist backends with a measured planner, optional weighted sidecar, and B/N decision routing. Maze, cellular automaton, and graph reachability consumers pass differential checks against scalar references.
 
-Exit: unit, property, and differential tests pass for maze wavefront, cellular automaton, and graph reachability examples.
+Still open from the original v0.3 contract: invariant validation, atomic publication, exact fixed-point detection, structured execution reports, and an independent reference interpreter. Main open risk: proving differentiation against assembled alternatives (CRDT, Datalog, semiring provenance, weighted-only) on one real end-to-end workload.
 
 ## v0.4 — SUBIT-IR and execution policies
 Define typed operations, effects, dependencies, loops, and control-flow regions. Reject invalid programs before execution. Add batch/vector execution only where semantics permit.
