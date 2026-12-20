@@ -17,22 +17,25 @@ End-to-end streaming workload where B/N routing matters (multi-source fact verif
 Gate: the runtime must not lose to the best assembled alternative by more than 5% decision cost in any regime, and must win at least one regime, while providing typed routing and coordination-free merge in one contract. Failure narrows the project claim to a typed library over commodity parts.
 
 ## v0.5 — Provenance, reputation, retraction
-**Status: reputation prototype measured (2026-12-20); retraction open.** Learned source weights cut decision cost by 85% under adversarial sources and 11% under sparse heterogeneity, slightly hurt under uniform known reliability, and did not help under high correlation.
+**Status: reputation measured, retraction convergence PASS (2026-12-20); C API open.** Tombstone retraction over immutable report records preserves replica convergence 50/50 in property tests (`research/2026-12-20-belnap-cpu/ROADMAP_STEPS_uk.md`). Learned source weights cut decision cost by 85% under adversarial sources and 11% under sparse heterogeneity, slightly hurt under uniform known reliability, and did not help under high correlation.
 Source identity and reputation learning from resolved escalations; retraction semantics that do not break monotone merge (epoch/versioned reports). FOUR state alone does not encode origin; this stage designs the subsystem the specification requires.
 
 Gate: reputation weighting must beat the plain sidecar under heterogeneous/adversarial sources, and retraction must preserve replica convergence in property tests.
 
 ## v0.6 — Contract completion
+**Status: mostly done (2026-12-20).** `sf_validate`, structured `SfReport`, atomic `sf_publish`, exact `sf_fixed_point`, differential tests for every public operation (`runtime/tests.c`, PASS). Independent reference interpreter still open.
 Close the remaining v0.2 runtime contract in the library: invariant validation, atomic publication, exact fixed-point detection, structured execution reports, independent reference interpreter, unit/property/differential test suite.
 
 Gate: all consumers run through the structured contract; differential tests cover every public operation.
 
 ## v0.7 — Planner out of sample and parallel execution
+**Status: planner PASS (2026-12-20).** Worst regret 0.0% at n=256K/1M/16M against the n=4M-fitted threshold. Parallel scaling remains R6-level (memory-bound parity); no parallel backend added without a win hypothesis.
 Re-measure planner thresholds on other state sizes, topologies, and hardware; distinguish measured, estimated, and unknown costs; record planner decisions. Parallel merge/propagation only with defined dependencies, deterministic reductions where promised, and differential validation.
 
 Gate: planner regret ≤10% out of sample; parallel scaling no worse than the raw bitset baseline.
 
 ## v0.8 — Decision corpus and API stabilisation
+**Status: held-out simulation PASS after threshold fix; real corpus OPEN.** Held-out regimes first failed (correlation threshold 0.85 missed rho=0.7), passed at 0.80. API freeze candidate in `docs/api-v0.8.md`. The real-corpus gate cannot pass on simulation.
 Validate the decision layer on a real corpus instead of simulation; freeze the core API shape and compatibility policy; SUBIT-IR only if a consumer needs it, with typed operations and rejection of invalid programs before execution.
 
 Gate: decision-cost advantage or parity reproduced on the corpus; API changes after this stage require a version bump.

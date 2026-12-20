@@ -128,3 +128,60 @@ SfDecision sf_decide(const SfState *s, size_t i, int sidecar_margin) {
         default:   return SF_ASK_MORE;
     }
 }
+
+/* ---- v0.6 contract completion ---- */
+
+int sf_validate(const SfState *s) {
+    int bad = 0;
+    size_t rem = s->words * 64 - s->n;
+    if (rem) {
+        uint64_t mask = (~0ULL << (64 - rem));
+        if ((s->t[s->words - 1] & mask) || (s->f[s->words - 1] & mask))
+            bad |= 1;
+    }
+    if (s->tcnt) {
+        for (size_t i = 0; i < s->n; i++) {
+            int tb = (s->t[i / 64] >> (i % 64)) & 1;
+            int fb = (s->f[i / 64] >> (i % 64)) & 1;
+            if ((s->tcnt[i] > 0) != tb || (s->fcnt[i] > 0) != fb) {
+                bad |= 2;
+                break;
+            }
+        }
+    }
+    return bad;
+}
+
+void sf_report_make(const SfState *s, int sidecar_margin, SfReport *out) {
+    sf_counts(s, out->counts);
+    out->decisions[0] = out->decisions[1] =
+        out->decisions[2] = out->decisions[3] = 0;
+    for (size_t i = 0; i < s->n; i++)
+        out->decisions[sf_decide(s, i, sidecar_margin)]++;
+    out->valid = sf_validate(s) == 0;
+}
+
+void sf_publish(SfState *live, SfState *next) {
+    uint64_t *t = live->t, *f = live->f;
+    uint16_t *tc = live->tcnt, *fc = live->fcnt;
+    live->t = next->t; live->f = next->f;
+    live->tcnt = next->tcnt; live->fcnt = next->fcnt;
+    next->t = t; next->f = f; next->tcnt = tc; next->fcnt = fc;
+}
+
+int sf_fixed_point(SfState *s, SfStep step, void *ctx, int max_iters) {
+    uint64_t *pt = malloc(s->words * 8), *pf = malloc(s->words * 8);
+    if (!pt || !pf) abort();
+    for (int it = 1; it <= max_iters; it++) {
+        memcpy(pt, s->t, s->words * 8);
+        memcpy(pf, s->f, s->words * 8);
+        step(s, ctx);
+        if (!memcmp(pt, s->t, s->words * 8) &&
+            !memcmp(pf, s->f, s->words * 8)) {
+            free(pt); free(pf);
+            return it;
+        }
+    }
+    free(pt); free(pf);
+    return -1;
+}

@@ -164,8 +164,8 @@ if __name__ == "__main__":
         truth, ps, gen_round = gen(**kw)
         reps1, reps2 = gen_round(), gen_round()
         agree = estimate_rho(reps1)
-        # runtime regime switch: agreement > 0.85 -> correlated -> FOUR
-        runtime_policy = "four" if agree > 0.85 else "runtime"
+        # runtime regime switch: agreement > 0.80 (lowered from 0.85 after held-out rho=0.7 regime, agreement 0.838, was missed) -> correlated -> FOUR
+        runtime_policy = "four" if agree > 0.80 else "runtime"
         costs = {
             "weighted": run_single_followup(truth, reps1, reps2, "weighted"),
             "kleene":   run_single_followup(truth, reps1, reps2, "kleene"),

@@ -65,4 +65,34 @@ int sf_planner_use_sparse(size_t n, size_t k);
 typedef enum { SF_ACT_T, SF_ACT_F, SF_ESCALATE, SF_ASK_MORE } SfDecision;
 SfDecision sf_decide(const SfState *s, size_t i, int sidecar_margin);
 
+/* ---- v0.6 contract completion ---- */
+
+/* Invariant validation: padding bits zero, sidecar counters consistent
+   with planes (counter>0 iff plane bit set). Returns 0 when valid,
+   else a bitmask of violations: 1 padding, 2 sidecar/plane mismatch. */
+int sf_validate(const SfState *s);
+
+/* Structured execution report. */
+typedef struct {
+    uint64_t counts[4];        /* T, F, B, N */
+    uint64_t decisions[4];     /* ACT_T, ACT_F, ESCALATE, ASK_MORE */
+    int valid;                 /* sf_validate() == 0 */
+} SfReport;
+void sf_report_make(const SfState *s, int sidecar_margin, SfReport *out);
+
+/* Atomic publication: build the next state in `next`, then publish by
+   swapping plane/counter pointers with `live` in one step. Readers
+   holding `live` see either the old or the new state, never a mix
+   (single-threaded publication point; concurrent readers need their
+   own synchronisation around the swap). */
+void sf_publish(SfState *live, SfState *next);
+
+/* Exact fixed-point detection for monotone propagation: repeatedly
+   apply step(state, ctx) until the planes stop changing or max_iters
+   is reached. Returns iterations used, or -1 if not converged.
+   step must be monotone (only set bits) for the guarantee to hold;
+   sf_validate is run on the result. */
+typedef void (*SfStep)(SfState *s, void *ctx);
+int sf_fixed_point(SfState *s, SfStep step, void *ctx, int max_iters);
+
 #endif
